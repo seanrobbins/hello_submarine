@@ -9,6 +9,8 @@ dependencies = [
     "pipecatcloud",
     "parakeet-mlx>=0.8.0",
     "neutts>=1.4.1",  # torchao pinned to 0.9.x via workspace-root override (see root pyproject)
+    # loads the NeuTTS GGUF backbone; optional in neutts, required by bot_local.py
+    "llama-cpp-python>=0.3.38",
     "numpy",
     "python-dotenv",
     "loguru",
