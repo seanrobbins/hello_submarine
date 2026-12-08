@@ -35,6 +35,7 @@ voice back) while the simulator keeps animating in the background.
 ```
 hello_submarine/
 ├── pyproject.toml          # uv workspace root, dev tools, pytest/ruff config
+├── hello_submarine_models.ini  # llama.cpp model presets for the voice bot
 ├── simulator/              # Front end app
 │   ├── hello_submarine/    #   Python package: sim, agent, FastAPI server, pipecat_tool
 │   ├── web/                #   Browser front end (served by FastAPI at /)
@@ -69,15 +70,29 @@ uv run python -m hello_submarine
 Open http://127.0.0.1:8000. Add `?display=1` to hide the chat and use the page as a
 gallery screen. Without an API key the server runs in scripted fallback mode.
 
-Start the voice bot (backend), in a second terminal:
+Serve the local models the voice bot needs, using llama.cpp router mode with the
+preset file at the repo root (in a second terminal):
+
+```bash
+llama server --models-preset ./hello_submarine_models.ini --models-max 3 --port 8080
+```
+
+`hello_submarine_models.ini` defines two presets, both pulled from the Hugging Face
+cache (downloaded on first use) and autoloaded at startup:
+
+- `phonellm-mini-alpha-2-GGUF` — the chat LLM the voice agent reasons with
+- `neutts-2e-q4-gguf` — the NeuTTS 2E backbone (optional; the `neutts` package loads
+  this GGUF in-process, so serving it is not required by the bot)
+
+Start the voice bot (backend), in a third terminal:
 
 ```bash
 cd voice
 uv run bot_local.py
 ```
 
-Requires `llama-server` running with the phonellm preset (default
-http://127.0.0.1:8080/v1). Then tick **“Talk to Pipecat voice bot”** in the simulator's
+Requires the llama.cpp server above (default http://127.0.0.1:8080/v1; override with
+`LLM_BASE_URL`/`LLM_MODEL`). Then tick **“Talk to Pipecat voice bot”** in the simulator's
 Crew link panel: the browser connects straight to `{PIPECAT_URL}/api/offer` over WebRTC.
 Both sides of the conversation are written into the chat window, and typed messages go
 to the bot with `send-text`. While connected, the chat does not go to the simulator;
