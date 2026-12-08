@@ -8,7 +8,7 @@ dependencies = [
     "pipecat-ai[cartesia,daily,deepgram,openai,runner,silero,webrtc]",
     "pipecatcloud",
     "parakeet-mlx>=0.8.0",
-    "neutts>=1.4.1",
+    "neutts>=1.4.1",  # torchao pinned to 0.9.x via workspace-root override (see root pyproject)
     "numpy",
     "python-dotenv",
     "loguru",
