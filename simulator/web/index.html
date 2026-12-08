@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DREADLITTLE · Hello Submarine ship's AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">DREADLITTLE</span>
+    <span class="tagline">ship's AI · the Hello Submarine</span>
+  </div>
+  <div class="gauges" id="gauges"></div>
+  <div class="mode" id="mode">connecting…</div>
+</header>
+
+<main class="layout">
+  <section class="scene-wrap" id="sceneWrap" title="Click a room to pick it as the compartment; click anywhere else to collapse or expand the view">
+    <div id="scene"></div>
+    <button type="button" id="compactBtn" class="compact-btn" aria-expanded="true">Collapse</button>
+    <div id="caption" class="caption hidden"></div>
+    <div id="broadcast" class="broadcast hidden"></div>
+    <div id="procedure" class="procedure hidden"></div>
+    <div id="held" class="held hidden">
+      <div class="held-label">Held for officer confirmation</div>
+      <div class="held-text" id="heldText"></div>
+      <div class="held-buttons">
+        <button data-say="Confirm">Confirm</button>
+        <button data-say="Cancel that order" class="ghost">Cancel</button>
+      </div>
+      <div class="held-names hidden" id="heldNames">
+        <div class="held-label">Who is confirming?</div>
+        <button data-say="John">John</button><button data-say="Paul">Paul</button><button data-say="George">George</button><button data-say="Ringo">Ringo</button>
+      </div>
+    </div>
+    <div id="lastReply" class="last-reply hidden"></div>
+  </section>
+
+  <section class="panel chat" id="chatPanel">
+    <h2>Crew link</h2>
+    <div id="messages" class="messages"></div>
+    <div id="thinking" class="thinking hidden"><span></span><span></span><span></span> DREADLITTLE is working</div>
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" autocomplete="off" placeholder="Speak to DREADLITTLE…" aria-label="Message to DREADLITTLE">
+      <button type="submit">Send</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <label class="voice"><input type="checkbox" id="voiceToggle"> Speak replies with the browser voice</label>
+    <div class="voice-bar">
+      <button type="button" id="pipecatConnect" aria-pressed="false">Connect voice</button>
+      <button type="button" id="pipecatMute" aria-pressed="false" disabled>Mute mic</button>
+    </div>
+    <div id="pipecatStatus" class="pipecat-status down">Pipecat: not connected</div>
+    <audio id="botAudio" class="bot-audio" autoplay controls aria-label="DREADLITTLE voice"></audio>
+  </section>
+
+  <section class="panel log">
+    <h2>What DREADLITTLE is doing</h2>
+    <ol id="log" class="log-list"></ol>
+  </section>
+
+  <section class="panel instructor" id="instructor">
+    <h2>Instructor</h2>
+    <label class="field">Compartment
+      <select id="compSelect"></select>
+    </label>
+    <div id="casualties" class="casualty-buttons"></div>
+    <p class="fineprint">Fictional vessel and procedures, for demonstration only.</p>
+  </section>
+</main>
+
+<script src="submarine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

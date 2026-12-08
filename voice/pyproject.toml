@@ -1,0 +1,18 @@
+[project]
+name = "hello-submarine-voice"
+version = "0.1.0"
+description = "Local Pipecat voice agent: talks to DREADLITTLE, the submarine simulator's ship AI"
+requires-python = ">=3.11"
+dependencies = [
+    "hello-submarine",
+    "pipecat-ai[cartesia,daily,deepgram,openai,runner,silero,webrtc]",
+    "pipecatcloud",
+    "parakeet-mlx>=0.8.0",
+    "neutts>=1.4.1",
+    "numpy",
+    "python-dotenv",
+    "loguru",
+]
+
+[tool.uv.sources]
+hello-submarine = { workspace = true }
